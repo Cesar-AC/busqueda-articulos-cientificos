@@ -1,0 +1,19 @@
+{
+  "name": "chat-investigacion-n8n",
+  "version": "1.0.0",
+  "description": "Sistema de chat para investigación científica con n8n",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["n8n", "investigacion", "chat"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2",
+    "cors": "^2.8.5"
+  }
+}

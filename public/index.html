@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Investigación Científica</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Barra de búsqueda fija arriba -->
+        <header class="search-header">
+            <div class="header-content">
+                <h1>🔬 Buscador de Literatura Científica</h1>
+                <p class="subtitle">Consulta artículos académicos por DOI, palabras clave o rango temporal</p>
+                
+                <div class="search-box">
+                    <textarea 
+                        id="searchInput" 
+                        placeholder="Ejemplo: Dame artículos sobre IoT en industria de los últimos 3 años"
+                        rows="2"
+                    ></textarea>
+                    <button id="searchBtn" class="search-button">
+                        <span class="btn-text">🔍 Buscar</span>
+                    </button>
+                </div>
+
+                <div class="search-examples">
+                    <span class="example-label">💡 Ejemplos:</span>
+                    <button class="example-btn" onclick="useExample('https://doi.org/10.32932/rpia.2022.12.093')">DOI específico</button>
+                    <button class="example-btn" onclick="useExample('IoT IA industria últimos 3 años')">Palabras clave</button>
+                    <button class="example-btn" onclick="useExample('machine learning 2023 a 2025')">Rango de fechas</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área de resultados -->
+        <main class="results-container">
+            <!-- Estado inicial / vacío -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📚</div>
+                <h2>Comienza tu búsqueda</h2>
+                <p>Escribe un DOI, palabras clave o tema de investigación en el buscador</p>
+            </div>
+
+            <!-- Indicador de carga -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="loader"></div>
+                <p>Buscando artículos científicos...</p>
+            </div>
+
+            <!-- Resumen de búsqueda -->
+            <div id="searchSummary" class="search-summary" style="display: none;"></div>
+
+            <!-- Gráficos y estadísticas -->
+            <div id="statsSection" class="stats-section" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>� Distribución por Año</h3>
+                        <canvas id="yearChart"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🏢 Fuentes Principales</h3>
+                        <canvas id="sourceChart"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🔑 Palabras Clave</h3>
+                        <div id="keywordsCloud"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>📈 Relevancia</h3>
+                        <canvas id="relevanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de artículos -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>📄 Artículos Encontrados</h2>
+                    <div class="results-actions">
+                        <button id="exportBtn" class="action-btn">💾 Exportar</button>
+                        <button id="sortBtn" class="action-btn">🔄 Ordenar</button>
+                    </div>
+                </div>
+                <div id="articlesList" class="articles-list"></div>
+            </div>
+
+            <!-- Estado de error -->
+            <div id="errorState" class="error-state" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

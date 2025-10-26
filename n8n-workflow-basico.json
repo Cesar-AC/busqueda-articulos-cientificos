@@ -1,0 +1,80 @@
+{
+  "name": "Chat Investigación - Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "6444cce6-3faa-4fd8-be01-7b9273172b8b/chat",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "6444cce6-3faa-4fd8-be01-7b9273172b8b"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "mode",
+              "value": "TEST_MODE",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "query",
+              "value": "={{ $json.body.text }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "date_range",
+              "value": "=null",
+              "type": "object"
+            },
+            {
+              "id": "4",
+              "name": "results",
+              "value": "=[]",
+              "type": "array"
+            },
+            {
+              "id": "5",
+              "name": "note",
+              "value": "Webhook funcionando. Recibí tu mensaje: '{{ $json.body.text }}'. Ahora integra tu lógica de búsqueda aquí.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "keepOnlySet": true
+        }
+      },
+      "name": "Preparar Respuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [470, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Preparar Respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
